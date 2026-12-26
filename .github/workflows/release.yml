@@ -39,7 +39,7 @@ jobs:
           echo "::error::Do not re-run release-please. Check whether the release PR was merged, then push a commit to main instead."
           exit 1
       - id: release
-        uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+        uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
         with:
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
@@ -71,7 +71,7 @@ jobs:
           exit 1
       - id: tag
         if: steps.merge.outcome == 'success'
-        uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+        uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
         with:
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
@@ -118,7 +118,7 @@ jobs:
             echo "::error::tauri.conf.json has version $version but the release tag is $TAG"
             exit 1
           fi
-      - uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
+      - uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
       - name: Install Linux dependencies
         if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libsecret-1-dev libxdo-dev
@@ -133,7 +133,7 @@ jobs:
       # With no tagName (manual runs), tauri-action only builds and does not touch Releases.
       # release-please creates the release as a draft (release-please-config.json), so
       # releaseDraft must be true for tauri-action to find it by tag.
-      - uses: tauri-apps/tauri-action@1deb371b0cd8bd54025b384f1cd735e725c4060f # v1.0.0
+      - uses: tauri-apps/tauri-action@2bdb93444bec41549fade7826d20ae1631b599eb # v1.0.1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # Signs the updater artifacts (bundle.createUpdaterArtifacts). Without it the build fails.
